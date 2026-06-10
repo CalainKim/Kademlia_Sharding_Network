@@ -1,0 +1,109 @@
+services:
+  node1:
+    build: .
+    command: >
+      python blockchain_node/node_server.py
+      --node-id 1001 --shard-id 0 --host node1 --port 8000 --difficulty 2
+    ports:
+      - "6101:8000"
+
+  node2:
+    build: .
+    command: >
+      python blockchain_node/node_server.py
+      --node-id 1002 --shard-id 1 --host node2 --port 8000 --difficulty 2
+    ports:
+      - "6102:8000"
+
+  node3:
+    build: .
+    command: >
+      python blockchain_node/node_server.py
+      --node-id 1003 --shard-id 2 --host node3 --port 8000 --difficulty 2
+    ports:
+      - "6103:8000"
+
+  node4:
+    build: .
+    command: >
+      python blockchain_node/node_server.py
+      --node-id 1004 --shard-id 0 --host node4 --port 8000 --difficulty 2
+    ports:
+      - "6104:8000"
+
+  node5:
+    build: .
+    command: >
+      python blockchain_node/node_server.py
+      --node-id 1005 --shard-id 1 --host node5 --port 8000 --difficulty 2
+    ports:
+      - "6105:8000"
+
+  node6:
+    build: .
+    command: >
+      python blockchain_node/node_server.py
+      --node-id 1006 --shard-id 2 --host node6 --port 8000 --difficulty 2
+    ports:
+      - "6106:8000"
+
+  node7:
+    build: .
+    command: >
+      python blockchain_node/node_server.py
+      --node-id 1007 --shard-id 0 --host node7 --port 8000 --difficulty 2
+    ports:
+      - "6107:8000"
+
+  node8:
+    build: .
+    command: >
+      python blockchain_node/node_server.py
+      --node-id 1008 --shard-id 1 --host node8 --port 8000 --difficulty 2
+    ports:
+      - "6108:8000"
+
+  node9:
+    build: .
+    command: >
+      python blockchain_node/node_server.py
+      --node-id 1009 --shard-id 2 --host node9 --port 8000 --difficulty 2
+    ports:
+      - "6109:8000"
+
+  node10:
+    build: .
+    command: >
+      python blockchain_node/node_server.py
+      --node-id 1010 --shard-id 0 --host node10 --port 8000 --difficulty 2
+    ports:
+      - "6110:8000"
+
+  bootstrap:
+    build: .
+    depends_on:
+      - node1
+      - node2
+      - node3
+      - node4
+      - node5
+      - node6
+      - node7
+      - node8
+      - node9
+      - node10
+    command: python docker/cluster_bootstrap.py
+    environment:
+      PEERS_JSON: >-
+        [
+          {"node_id":1001,"shard_id":0,"host":"node1","port":8000},
+          {"node_id":1002,"shard_id":1,"host":"node2","port":8000},
+          {"node_id":1003,"shard_id":2,"host":"node3","port":8000},
+          {"node_id":1004,"shard_id":0,"host":"node4","port":8000},
+          {"node_id":1005,"shard_id":1,"host":"node5","port":8000},
+          {"node_id":1006,"shard_id":2,"host":"node6","port":8000},
+          {"node_id":1007,"shard_id":0,"host":"node7","port":8000},
+          {"node_id":1008,"shard_id":1,"host":"node8","port":8000},
+          {"node_id":1009,"shard_id":2,"host":"node9","port":8000},
+          {"node_id":1010,"shard_id":0,"host":"node10","port":8000}
+        ]

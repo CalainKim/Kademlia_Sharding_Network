@@ -1,0 +1,9 @@
+method,node_count,shard_count,query_count,average_messages,average_hops,success_rate,average_visited_nodes
+broadcast,100,8,100,99.0,1.0,1.0,99.0
+kademlia,100,8,100,9.02,3.33,1.0,9.02
+broadcast,300,8,100,299.0,1.0,1.0,299.0
+kademlia,300,8,100,10.17,3.81,1.0,10.17
+broadcast,500,8,100,499.0,1.0,1.0,499.0
+kademlia,500,8,100,10.89,4.11,1.0,10.89
+broadcast,1000,8,100,999.0,1.0,1.0,999.0
+kademlia,1000,8,100,12.23,4.87,1.0,12.23
