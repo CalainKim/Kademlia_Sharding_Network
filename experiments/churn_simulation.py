@@ -37,7 +37,7 @@ def run_churn_experiment(args):
     lookup = KademliaLookup(network, alpha=args.alpha, k=args.k)
 
     rows = []
-    for churn_rate in [0.0, 0.1, 0.2, 0.3, 0.4]:
+    for churn_rate in [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6]:
         successes = 0
         messages = []
         hops = []

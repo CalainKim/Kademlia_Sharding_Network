@@ -73,15 +73,19 @@ ID 16비트, `k=8`, `alpha=3`, 시드 42를 [`config.py`](config.py) 에 고정�
 
 broadcast 는 노드 수에 비례해 늘고, Kademlia 는 노드가 10배 늘어도 메시지가 9.02에서 12.23으로만 늘었다.
 
-노드 이탈 실험은 노드 1,000개, 샤드 8개, 질의 100회에서 시작 노드를 이탈에서 보호하고 돌렸다 ([`results/csv/churn_results.csv`](results/csv/churn_results.csv)).
+노드 이탈 실험은 노드 1,000개, 샤드 8개, 이탈률마다 질의 3,000회에서 시작 노드를 이탈에서 보호하고 돌렸다 ([`results/csv/churn_results.csv`](results/csv/churn_results.csv)).
 
 | 이탈률 | 오프라인 노드 | 평균 메시지 | 성공률 |
 | ---: | ---: | ---: | ---: |
-| 0% | 0 | 12.00 | 100% |
-| 10% | 100 | 12.11 | 100% |
-| 20% | 200 | 12.88 | 100% |
-| 30% | 300 | 12.59 | 100% |
-| 40% | 400 | 13.03 | 100% |
+| 0% | 0 | 11.39 | 100.0% |
+| 10% | 100 | 11.10 | 100.0% |
+| 20% | 200 | 11.13 | 100.0% |
+| 30% | 300 | 11.28 | 100.0% |
+| 40% | 400 | 11.48 | 99.8% |
+| 50% | 500 | 11.87 | 98.3% |
+| 60% | 600 | 12.44 | 94.0% |
+
+같은 제공자 기록을 가까운 노드 8개가 함께 갖고 있어 40%가 꺼져도 거의 다 찾는다. 꺼진 노드에 저장된 기록은 읽지 않는다. 처음 코드는 이 기록까지 읽어 성공률을 높게 셌고, 지금 값은 이를 고쳐 다시 잰 것이다.
 
 ## 시작하기
 
@@ -151,7 +155,7 @@ python3 blockchain_node/run_nodes.py --nodes 8 --shards 2
 일부 노드를 offline 처리한 뒤 Kademlia 탐색 성공률과 latency 를 잰다. 결과는 `results/csv/churn_results.csv` 에 저장된다.
 
 ```bash
-python3 experiments/churn_simulation.py --nodes 1000 --shards 8 --queries 100
+python3 experiments/churn_simulation.py --nodes 1000 --shards 8 --queries 3000
 ```
 
 ### Docker 10노드 클러스터

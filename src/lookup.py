@@ -84,6 +84,9 @@ class KademliaLookup:
         result = self.lookup_node(start_node, target_id)
         providers = []
         for node in result.closest_nodes:
+            # 꺼진 노드는 대답할 수 없으니 거기 저장된 기록은 읽지 않는다.
+            if not node.online:
+                continue
             providers.extend(
                 provider
                 for provider in node.get_shard_providers(shard_id)
